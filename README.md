@@ -1,4 +1,4 @@
-# Calculadora Avançada em Dart
+# Calculadora em Dart
 
 Uma calculadora avançada desenvolvida em Dart que roda no console e aceita expressões matemáticas completas.
 
