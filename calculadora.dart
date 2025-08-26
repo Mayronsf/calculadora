@@ -1,7 +1,7 @@
 import 'dart:io';
 
 void main() {
-  print('=== CALCULADORA AVANÇADA EM DART ===');
+  print('=== CALCULADORA EM DART ===');
   print('Digite expressões matemáticas como: 2 + 2, 10 * 5 / 2, etc.');
   print('Digite "sair" para encerrar o programa.');
   print('');
@@ -34,15 +34,13 @@ void main() {
 }
 
 double calcularExpressao(String expressao) {
-  // Remove espaços e converte para minúsculas
   expressao = expressao.replaceAll(' ', '').toLowerCase();
   
-  // Verifica se a expressão contém apenas caracteres válidos
+  // Verifica caracteres válidos
   if (!RegExp(r'^[0-9+\-*/()\.]+$').hasMatch(expressao)) {
     throw FormatException('Expressão contém caracteres inválidos. Use apenas números, +, -, *, /, () e .');
   }
   
-  // Converte para notação polonesa reversa (RPN) para calcular com precedência
   List<String> tokens = tokenizar(expressao);
   List<String> rpn = converterParaRPN(tokens);
   return calcularRPN(rpn);
@@ -56,7 +54,6 @@ List<String> tokenizar(String expressao) {
     String char = expressao[i];
     
     if (char == '+' || char == '-' || char == '*' || char == '/' || char == '(' || char == ')') {
-      // Se temos um número acumulado, adiciona ele primeiro
       if (numeroAtual.isNotEmpty) {
         tokens.add(numeroAtual);
         numeroAtual = '';
@@ -65,12 +62,10 @@ List<String> tokenizar(String expressao) {
     } else if (char == '.') {
       numeroAtual += char;
     } else {
-      // É um dígito
       numeroAtual += char;
     }
   }
   
-  // Adiciona o último número se existir
   if (numeroAtual.isNotEmpty) {
     tokens.add(numeroAtual);
   }
@@ -93,15 +88,13 @@ List<String> converterParaRPN(List<String> tokens) {
     if (token == '(') {
       operadores.add(token);
     } else if (token == ')') {
-      // Desempilha até encontrar '('
       while (operadores.isNotEmpty && operadores.last != '(') {
         rpn.add(operadores.removeLast());
       }
       if (operadores.isNotEmpty && operadores.last == '(') {
-        operadores.removeLast(); // Remove '('
+        operadores.removeLast(); 
       }
     } else if (precedencia.containsKey(token)) {
-      // É um operador
       while (operadores.isNotEmpty && 
              operadores.last != '(' && 
              precedencia[operadores.last]! >= precedencia[token]!) {
@@ -109,12 +102,10 @@ List<String> converterParaRPN(List<String> tokens) {
       }
       operadores.add(token);
     } else {
-      // É um número
       rpn.add(token);
     }
   }
   
-  // Adiciona operadores restantes
   while (operadores.isNotEmpty) {
     rpn.add(operadores.removeLast());
   }
@@ -148,7 +139,6 @@ double calcularRPN(List<String> rpn) {
       if (b == 0) throw FormatException('Divisão por zero não é permitida');
       pilha.add(a / b);
     } else {
-      // É um número
       try {
         pilha.add(double.parse(token));
       } catch (e) {
