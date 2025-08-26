@@ -1,0 +1,99 @@
+# Calculadora Avançada em Dart
+
+Uma calculadora avançada desenvolvida em Dart que roda no console e aceita expressões matemáticas completas.
+
+## 🚀 **Funcionalidades**
+
+- **Expressões matemáticas completas**: Digite "2 + 2" ou "10 * 5 / 2" diretamente
+- **Precedência de operadores**: Respeita a ordem matemática (multiplicação/divisão antes de adição/subtração)
+- **Suporte a parênteses**: Use "(2 + 3) * 4" para agrupar operações
+- **Operações básicas**: Adição (+), subtração (-), multiplicação (*), divisão (/)
+- **Números decimais**: Suporte completo a números com ponto decimal
+- **Loop contínuo**: Continue calculando até digitar "sair"
+- **Validação robusta**: Verifica expressões inválidas e mostra mensagens de erro claras
+
+## 📋 **Como executar**
+
+### Pré-requisitos
+- Dart SDK instalado no seu computador
+
+### Passos para execução
+
+1. **Instalar o Dart SDK** (se ainda não tiver):
+   - Acesse: https://dart.dev/get-dart
+   - Siga as instruções para sua plataforma
+
+2. **Executar o programa**:
+   ```bash
+   dart calculadora.dart
+   ```
+
+3. **Ou compilar e executar**:
+   ```bash
+   dart compile exe calculadora.dart
+   ./calculadora.exe  # No Windows
+   ```
+
+## 🎯 **Como usar**
+
+1. **Digite uma expressão matemática** quando solicitado
+2. **Pressione Enter** para ver o resultado
+3. **Continue calculando** ou digite "sair" para encerrar
+
+### **Exemplos de uso válidos:**
+
+```
+2 + 2                    → Resultado: 4
+10 * 5 / 2              → Resultado: 25
+(2 + 3) * 4             → Resultado: 20
+15.5 - 3.2              → Resultado: 12.3
+100 / 4 + 7             → Resultado: 32
+```
+
+### **Precedência de operadores:**
+
+- **Parênteses** têm prioridade máxima
+- **Multiplicação e divisão** têm prioridade sobre adição e subtração
+- **Operações da esquerda para a direita** quando têm a mesma prioridade
+
+## 🔧 **Características técnicas**
+
+- **Algoritmo RPN**: Converte expressões para notação polonesa reversa para cálculo preciso
+- **Tokenização inteligente**: Separa números e operadores automaticamente
+- **Validação de entrada**: Verifica caracteres válidos e estrutura da expressão
+- **Tratamento de erros**: Mensagens claras para expressões inválidas
+- **Código modular**: Funções separadas para cada responsabilidade
+
+## 📁 **Estrutura do projeto**
+
+```
+aula-segunda/
+├── calculadora.dart    # Código principal da calculadora avançada
+└── README.md          # Este arquivo de documentação
+```
+
+## 🎨 **Interface do usuário**
+
+```
+=== CALCULADORA AVANÇADA EM DART ===
+Digite expressões matemáticas como: 2 + 2, 10 * 5 / 2, etc.
+Digite "sair" para encerrar o programa.
+
+Digite uma expressão: 2 + 2
+✅ Resultado: 2 + 2 = 4
+
+Digite uma expressão: 10 * 5 / 2
+✅ Resultado: 10 * 5 / 2 = 25
+
+Digite uma expressão: sair
+👋 Obrigado por usar a calculadora! Até logo!
+```
+
+## 🚨 **Tratamento de erros**
+
+- **Divisão por zero**: "Divisão por zero não é permitida"
+- **Expressões inválidas**: "Expressão contém caracteres inválidos"
+- **Estrutura incorreta**: "Expressão inválida"
+- **Números inválidos**: "Número inválido: [valor]"
+
+A calculadora agora é muito mais poderosa e intuitiva, permitindo que você digite expressões matemáticas naturais como faria em uma calculadora científica!
