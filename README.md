@@ -1,6 +1,8 @@
-# Calculadora em Dart
+# Calculadora em Dart e Flutter
 
-Uma calculadora avançada desenvolvida em Dart que roda no console e aceita expressões matemáticas completas.
+Calculadora de expressões com duas formas de uso:
+- Console (Dart puro) com `calculadora.dart`.
+- Interface gráfica (Flutter) em `calculadora_flutter/`.
 
 ## 🚀 **Funcionalidades**
 
@@ -12,7 +14,7 @@ Uma calculadora avançada desenvolvida em Dart que roda no console e aceita expr
 - **Loop contínuo**: Continue calculando até digitar "sair"
 - **Validação robusta**: Verifica expressões inválidas e mostra mensagens de erro claras
 
-## 📋 **Como executar**
+## 📋 **Como executar (Console - Dart)**
 
 ### Pré-requisitos
 - Dart SDK instalado no seu computador
@@ -34,7 +36,27 @@ Uma calculadora avançada desenvolvida em Dart que roda no console e aceita expr
    ./calculadora.exe  # No Windows
    ```
 
-## 🎯 **Como usar**
+---
+
+## 📋 **Como executar (Flutter - UI)**
+
+1. **Instalar o Flutter SDK**: `https://docs.flutter.dev/get-started/install`
+2. **Instalar dependências**:
+   ```bash
+   cd calculadora_flutter
+   flutter pub get
+   ```
+3. **Executar**:
+   - Web (recomendado):
+     ```bash
+     flutter run -d chrome
+     ```
+   - Windows (requer Visual Studio com workload Desktop C++):
+     ```bash
+     flutter run -d windows
+     ```
+
+## 🎯 **Como usar (Console)**
 
 1. **Digite uma expressão matemática** quando solicitado
 2. **Pressione Enter** para ver o resultado
@@ -67,26 +89,35 @@ Uma calculadora avançada desenvolvida em Dart que roda no console e aceita expr
 ## 📁 **Estrutura do projeto**
 
 ```
-aula-segunda/
-├── calculadora.dart    # Código principal da calculadora avançada
-└── README.md          # Este arquivo de documentação
+.
+├── calculadora.dart                      
+├── calculadora_flutter/                  
+│   ├── lib/
+│   │   ├── calculator_logic.dart        
+│   │   └── main.dart                    
+│   └── pubspec.yaml
+└── README.md
 ```
 
 ## 🎨 **Interface do usuário**
 
-```
-=== CALCULADORA AVANÇADA EM DART ===
-Digite expressões matemáticas como: 2 + 2, 10 * 5 / 2, etc.
-Digite "sair" para encerrar o programa.
+### Flutter (UI)
 
-Digite uma expressão: 2 + 2
-✅ Resultado: 2 + 2 = 4
+Interface minimalista e responsiva com:
+- Display superior mostrando expressão e resultado
+- Teclado com: `0–9`, `+`, `-`, `×`, `÷`, `.`, `=`, `C`
+- Botões arredondados, destaque para `=` e `C`
 
-Digite uma expressão: 10 * 5 / 2
-✅ Resultado: 10 * 5 / 2 = 25
+#### Executar a interface Flutter
+Pré‑requisitos: Flutter SDK.
 
-Digite uma expressão: sair
-👋 Obrigado por usar a calculadora! Até logo!
+```bash
+cd calculadora_flutter
+flutter pub get
+# Web
+flutter run -d chrome
+# Windows (requer Visual Studio com Desktop C++)
+flutter run -d windows
 ```
 
 ## 🚨 **Tratamento de erros**

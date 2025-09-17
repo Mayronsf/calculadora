@@ -36,7 +36,6 @@ void main() {
 double calcularExpressao(String expressao) {
   expressao = expressao.replaceAll(' ', '').toLowerCase();
   
-  // Verifica caracteres válidos
   if (!RegExp(r'^[0-9+\-*/()\.]+$').hasMatch(expressao)) {
     throw FormatException('Expressão contém caracteres inválidos. Use apenas números, +, -, *, /, () e .');
   }
